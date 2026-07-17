@@ -1,0 +1,91 @@
+{
+  "name": "architect-agent",
+  "displayName": "Architect Agent",
+  "description": "Proactive Clean Architecture linter and AI-powered semantic refactoring agent for React & Next.js.",
+  "version": "0.0.1",
+  "license": "MIT",
+  "publisher": "your-github-username",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "icon": "media/icon.png",
+  "galleryInformation": {
+    "banner": {
+      "color": "#1e1e2e",
+      "theme": "dark"
+    }
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "AI"
+  ],
+  "keywords": [
+    "clean architecture",
+    "react",
+    "nextjs",
+    "refactor",
+    "linter",
+    "gemini",
+    "ai agent"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "architect-agent.runAudit",
+        "title": "Architect Agent: Run Architecture Audit"
+      }
+    ],
+    "configuration": {
+      "title": "Architect Agent",
+      "properties": {
+        "architect-agent.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google Gemini API Key from your Google AI Studio account (free or paid tier)."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-github-username/architect-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-github-username/architect-agent/issues"
+  },
+  "homepage": "https://github.com/your-github-username/architect-agent#readme",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/node-fetch": "^2.6.13",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
